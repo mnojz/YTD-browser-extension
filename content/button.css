@@ -1,266 +1,3 @@
-#ambxst-ytd-popup-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgb(0, 0, 0, 0.4);
-  z-index: 99998;
-}
-
-#ambxst-ytd-popup-box {
-  /* height: 200px; */
-  height: auto;
-  width: 300px;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 8px;
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  z-index: 99999;
-}
-
-html[darky] #ambxst-ytd-popup-box {
-  background-color: #212121;
-}
-
-html[lighty] #ambxst-ytd-popup-box {
-  background-color: #fff;
-}
-
-#ambxst-ytd-popup-header {
-  display: flex;
-  align-items: center;
-}
-
-/* The project mark, same glyph as the button, injected as an inline svg so it
- * takes its colour from the theme instead of from an encoded background image
- * that would need one copy per theme. */
-#ambxst-ytd-popup-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  width: 30px;
-  margin-right: 8px;
-}
-
-#ambxst-ytd-popup-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-html[darky] #ambxst-ytd-popup-icon {
-  color: #f1f1f1;
-}
-
-html[lighty] #ambxst-ytd-popup-icon {
-  color: #0f0f0f;
-}
-
-#ambxst-ytd-popup-title {
-  font-family: "Roboto", "Arial", sans-serif;
-  font-weight: 500;
-  font-size: 18px;
-}
-
-html[darky] #ambxst-ytd-popup-title {
-  color: #f1f1f1;
-}
-
-html[lighty] #ambxst-ytd-popup-title {
-  color: #0f0f0f;
-}
-
-#ambxst-ytd-popup-format-selection {
-  /* height: 150px; */
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  margin: 25px 0;
-  padding: 10px 0;
-}
-
-html[darky] #ambxst-ytd-popup-format-selection {
-  border-top: solid 2px #2e2e2e;
-  border-bottom: solid 2px #2e2e2e;
-}
-
-html[lighty] #ambxst-ytd-popup-format-selection {
-  border-top: solid 2px #ccc;
-  border-bottom: solid 2px #ccc;
-}
-
-.popup-format-box {
-  display: flex;
-  align-items: center;
-  width: 230px;
-  height: 30px;
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-
-html[darky] .popup-format-box:hover {
-  background-color: #2e2e2e;
-}
-
-html[lighty] .popup-format-box:hover {
-  background-color: #e0e0e0;
-}
-
-/* format selection list */
-
-.popup-format-box input {
-  margin: 0 8px 0 0;
-  appearance: none;
-  -webkit-appearance: none;
-  height: 20px;
-  width: 20px;
-  border-radius: 50%;
-  cursor: pointer;
-  position: relative;
-  transition:
-    border-color 0.2s ease,
-    transform 0.1s ease;
-}
-
-html[darky] .popup-format-box input {
-  border: 2px solid #ffffff1a;
-}
-
-html[lighty] .popup-format-box input {
-  border: 2px solid #00000033;
-}
-
-.popup-format-box input:hover {
-  filter: brightness(1.2);
-}
-
-.popup-format-box input:active {
-  transform: scale(0.9);
-}
-
-/* The dot of a selected radio is painted with background-image, not with
- * ::after. Browsers do not generate pseudo-elements on <input>: it is a
- * replaced element, so the old `input::after` rule never rendered anything and
- * the selected option only showed a coloured ring. A radial gradient honours
- * `appearance: none` and paints in every engine. */
-html[darky] .popup-format-box input:checked {
-  border-color: #3ea6ff;
-  background-image: radial-gradient(
-    circle at center,
-    #3ea6ff 0 4px,
-    transparent 4.5px
-  );
-}
-
-html[lighty] .popup-format-box input:checked {
-  border-color: #065fd4;
-  background-image: radial-gradient(
-    circle at center,
-    #065fd4 0 4px,
-    transparent 4.5px
-  );
-}
-
-/* format selection list */
-
-.popup-format-box label,
-.popup-format-box span {
-  font-family: "Roboto", "Arial", sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-}
-
-html[darky] .popup-format-box span,
-html[darky] .popup-format-box label {
-  color: #f1f1f1;
-}
-
-html[lighty] .popup-format-box span,
-html[lighty] .popup-format-box label {
-  color: #0f0f0f;
-}
-
-.popup-format-box span {
-  margin-left: auto;
-}
-
-#ambxst-ytd-popup-download-button {
-  height: 40px;
-  width: 150px;
-  border-radius: 20px;
-  font-family: "Roboto", "Arial", sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  border: none;
-  cursor: pointer;
-  align-self: center;
-}
-
-/* The hover rules are written out flat rather than nested inside the rule they
- * belong to: nesting inside a selector list is the newest part of the CSS
- * syntax, and the part a content sheet is most likely to meet an engine that
- * cannot parse it. */
-html[darky] #ambxst-ytd-popup-download-button {
-  background: #3ea6ff;
-  color: #212121;
-}
-
-html[darky] #ambxst-ytd-popup-download-button:hover {
-  background: #59b1ff;
-}
-
-html[lighty] #ambxst-ytd-popup-download-button {
-  background: #065fd4;
-  color: #ffffff;
-}
-
-html[lighty] #ambxst-ytd-popup-download-button:hover {
-  background: #0556bf;
-}
-
-#ambxst-ytd-popup-close-button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  height: 40px;
-  width: 40px;
-  cursor: pointer;
-  background-size: 25px 25px;
-  background-repeat: no-repeat;
-  background-position: center;
-  display: inline-block;
-  border-radius: 50%;
-  border: none;
-}
-
-/* Dark theme */
-html[darky] #ambxst-ytd-popup-close-button {
-  background-color: #212121;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z' fill='%23ffffff35'/%3E%3C/svg%3E");
-}
-
-html[darky] #ambxst-ytd-popup-close-button:hover {
-  filter: brightness(1.5);
-}
-
-/* Light theme */
-html[lighty] #ambxst-ytd-popup-close-button {
-  background-color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z' fill='%2300000050'/%3E%3C/svg%3E");
-}
-
-html[lighty] #ambxst-ytd-popup-close-button:hover {
-  filter: brightness(0.75);
-}
-
 /* custom download button
  *
  * Styled to sit alongside YouTube's own action buttons rather than to stand
@@ -302,7 +39,7 @@ html[lighty] #ambxst-ytd-popup-close-button:hover {
 /* Watch page: a pill matching the buttons either side of it. */
 .ambxst-ytd-button--pill {
   gap: 8px;
-  /* Fallback geometry. content.js measures a neighbouring YouTube button and
+  /* Fallback geometry. button.js measures a neighbouring YouTube button and
    * overrides these inline, so the button keeps matching YouTube when its own
    * metrics change. */
   height: 36px;
@@ -397,7 +134,7 @@ html[lighty] .ambxst-ytd-button--pill:active {
   /* The chip is a square with the mark centred inside it, never the mark's own
    * shape plus padding: this mark is 11:16, so a box built from its width came
    * out 40px across and 48px tall and the circle rendered as an ellipse. Both
-   * sizes are measured from the button next door (content.js sets them), and the
+   * sizes are measured from the button next door (button.js sets them), and the
    * padding that centres the mark in between is the difference of the two. */
   box-sizing: border-box;
   width: var(--ambxst-chip-size, 48px);
@@ -458,18 +195,21 @@ html[lighty] .ambxst-ytd-button--pill:active {
   background-color: transparent;
 }
 
-/* The mark in the bar, a fifth smaller than the icons beside it. Those are
- * square and this glyph is 11:16, so at their height it fills more of the circle
- * than they do and reads as a heavier mark than a chip of the same size. The box
- * around it is measured (content.js) -- this is the mark alone, and the one size
- * here declared rather than read, because it is a judgement about our own glyph
- * and not about the row. Not scoped to the un-inherited button: when the chip's
- * classes are on it, they are what would size the icon, and this has to win.
- * content.css is injected after YouTube's own stylesheets, so on equal
- * specificity this is the later rule. */
+/* The mark in the bar. Its height is the icon next door's, measured by
+ * button.js into --ambxst-glyph-height, and its width follows from the mark's
+ * own proportions -- the neighbours' icons are square and this one is 11:16, so
+ * a mark at the same height is the narrower mark in the same button, not a
+ * different button. The 20px fallback is the size the hand-built box uses, for
+ * the pass before anything has been measured.
+ *
+ * !important is load-bearing here. The button wears the classes copied off the
+ * chip beside it, and the rule that sizes *that* chip's icon is more specific
+ * than anything written here, so without it the mark is sized by the copied
+ * stylesheet after all: given a width, the 11:16 mark derives a height of its
+ * own from it and comes out taller than the icons either side of it. */
 .ambxst-ytd-button--ytmusic svg {
-  width: auto;
-  height: 20px;
+  width: auto !important;
+  height: var(--ambxst-glyph-height, 20px) !important;
 }
 
 .ambxst-ytd-button--ytmusic .ambxst-ytd-button-label {
@@ -482,7 +222,7 @@ html[lighty] .ambxst-ytd-button--pill:active {
  * edge while the chips around it -- whose own text is hidden but still in flow --
  * sit on a text baseline a few pixels higher up. This puts a line box back
  * without showing it: in flow, zero height, clipped, so the box is no bigger and
- * nothing is drawn. content.js turns it on only when measuring says it is what
+ * nothing is drawn. button.js turns it on only when measuring says it is what
  * leaves the button level beside its neighbours, and off again when it is not. */
 .ambxst-ytd-button--label-baseline .ambxst-ytd-button-label {
   display: block;
@@ -517,7 +257,7 @@ html[lighty] .ambxst-ytd-button--ytmusic:not(.ambxst-ytd-button--native):hover {
  * style, because YouTube re-renders its action row and would drop that. The
  * rule only applies once our button is actually on the page, so a failure to
  * inject leaves the original download button usable. */
-html.ambxst-ytd-ready #flexible-item-buttons ytd-download-button-renderer {
+html.ambxst-ytd-ready:has(#ambxst-ytd-download-button) #flexible-item-buttons ytd-download-button-renderer {
   display: none !important;
 }
 
@@ -527,8 +267,7 @@ html.ambxst-ytd-ready #flexible-item-buttons ytd-download-button-renderer {
  * active download control. Without this, a layout change could hide the node
  * while the watchdog -- which only asks whether the node is on the page -- kept
  * reporting success, leaving the user with no download button at all. */
-html.ambxst-ytd-ready #top-level-buttons-computed > #ambxst-ytd-download-button,
-html.ambxst-ytd-ready #actions > #ambxst-ytd-download-button {
+html.ambxst-ytd-ready #ambxst-ytd-download-button.ambxst-ytd-button--pill {
   display: inline-flex !important;
   visibility: visible !important;
 }

@@ -1,8 +1,5 @@
 // Builds the ytd: request for the page the user is watching.
 //
-// This lives in its own file because content.js is an IIFE that cannot be
-// imported by `node --test`; keeping the URL construction separate makes it
-// unit testable, which is where the fragment bug described below was caught.
 (function (root) {
   "use strict";
 
